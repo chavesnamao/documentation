@@ -118,6 +118,10 @@ export default defineConfig({
             text: "API de parceiros",
             items: [
               {
+                text: "v1.2.0",
+                link: "/partner-api-documentation/versoes/v1.2.0",
+              },
+              {
                 text: "v1.1.0",
                 link: "/partner-api-documentation/versoes/v1.1.0",
               },
@@ -419,6 +423,10 @@ export default defineConfig({
             {
               text: "Endpoint",
               link: "/partner-api-documentation/03-leads/lead-endpoints",
+            },
+            {
+              text: "Leads da campanha",
+              link: "/partner-api-documentation/03-leads/campaign-endpoint",
             },
             {
               text: "Objeto do lead",

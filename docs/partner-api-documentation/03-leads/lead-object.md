@@ -11,7 +11,7 @@ Cada item do array `leads`.
 | `produto`           | string           | não   | `imoveis` ou `veiculos`.                                                      |
 | `faixa_quantidade`  | string           | sim   | Faixa de anúncios do anunciante, ex. `"21 a 50"`. **Faixa, não número.**      |
 | `telefone`          | string           | não   | Só dígitos, com DDI e DDD. Ex. `5547992880000`.                               |
-| `cidade`            | string           | sim   | Cidade do contato.                                                            |
+| `cidade`            | string           | sim   | Cidade do lead. Vale a da empresa quando o endereço dela tem cidade e UF; senão, a do contato. |
 | `uf`                | string           | sim   | Sigla de 2 letras.                                                            |
 | `parado_desde`      | data ISO 8601    | sim   | Última interação com o contato.                                               |
 | `na_etapa_desde`    | data ISO 8601    | sim   | Entrada na etapa atual.                                                       |

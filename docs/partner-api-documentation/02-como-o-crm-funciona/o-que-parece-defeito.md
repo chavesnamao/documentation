@@ -19,6 +19,9 @@ Ele só existe quando há empresa cadastrada com o perfil preenchido.
 ## `cidade` e `uf` podem vir nulos
 
 E, quando vêm, vêm sempre do mesmo endereço: nunca a cidade de um cadastro com a UF de outro.
+Vale o endereço da empresa quando ele tem cidade e UF; sem isso, o do contato. É o mesmo
+endereço que o filtro de região usa, então o que você pede e o que aparece escrito no lead
+falam da mesma praça.
 
 ## `faixa_quantidade` é faixa, não número
 

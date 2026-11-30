@@ -32,13 +32,13 @@ vai concluir que falhou em 100% das vezes.** O sinal de sucesso é o `200` da re
 
 | `resultado`             | Onde o card fica                   | Dono                                     |
 | ----------------------- | ---------------------------------- | ---------------------------------------- |
-| `lead_fechar_negocio`   | Qualificação, situação qualificado  | passa para o `usuario_destino` informado |
+| `lead_fechar_negocio`   | Qualificação, situação qualificado  | passa para o `usuario_destino`, ou para quem o CRM decidir |
 | `lead_qualificado`      | Qualificação, situação qualificado  | continua o mesmo                         |
 | `lead_desqualificado`   | fecha como não qualificado          | continua o mesmo                         |
 | `lead_dados_invalidos`  | **fica exatamente onde está**       | continua o mesmo                         |
 | `lead_fora_de_segmento` | fecha como não qualificado          | continua o mesmo                         |
 
-No caso de desqualificação, o motivo de perda registrado é "Desqualificado pela Sara", e o texto
+No caso de desqualificação, o motivo de perda registrado é "Desqualificado pela Rebeca", e o texto
 que você enviar em `motivo_desqualificacao` fica guardado junto da ligação.
 
 ## Cadastro errado não é perda
@@ -88,8 +88,13 @@ Em todos esses casos a resposta é `200`: a ligação foi registrada com sucesso
 Não existe lead solto no CRM: todo lead que você recebe já está atribuído a um vendedor. Por isso o
 campo se chama `usuario_destino` e **troca** o responsável, em vez de "distribuir" o lead.
 
-Os ids dos usuários de destino são entregues junto com a chave. Usuário inexistente ou desligado
-devolve `400`.
+Ele é opcional. Sem ele, em `lead_fechar_negocio`, quem decide é o CRM, pela mesma regra da
+levantada de mão do site: se o prazo do vendedor atual ainda está correndo, **ele fica** com o lead
+e recebe o aviso e a tarefa que você pediu; fora do prazo, o lead vai para a fila e é entregue ao
+próximo da vez. O card nunca é encerrado nem recriado nesse caminho.
+
+Os ids dos usuários de destino, quando você quiser escolher, são entregues junto com a chave.
+Usuário inexistente ou desligado devolve `400`.
 
 ## Lead fechado não aceita ligação
 

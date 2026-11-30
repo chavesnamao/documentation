@@ -34,7 +34,7 @@ curl --location --request POST \
   "plano_id_ofertado": "5857",
   "autorizou_contato_especialista": true,
   "resumo": "Anunciante tem 12 imóveis e quer contratar o plano de 20.",
-  "transcricao": "Sara: Olá, falo com...",
+  "transcricao": "Rebeca: Olá, falo com...",
   "link_gravacao": "https://gravacoes.exemplo.com/conv_0001.mp3",
   "data_chamada": "2026-10-21T10:15:00-03:00",
   "usuario_destino": "e74f6616-68c4-4cc1-afa4-e4dd89594406",
@@ -67,7 +67,7 @@ efetivamente codificado em UTF-8.
   "plano_id_ofertado": "5857",
   "autorizou_contato_especialista": true,
   "resumo": "Anunciante tem 12 imóveis e quer contratar o plano de 20.",
-  "transcricao": "Sara: Olá, falo com...",
+  "transcricao": "Rebeca: Olá, falo com...",
   "link_gravacao": "https://gravacoes.exemplo.com/conv_0001.mp3",
   "data_chamada": "2026-10-21T10:15:00-03:00",
   "usuario_destino": "e74f6616-68c4-4cc1-afa4-e4dd89594406",
@@ -89,7 +89,7 @@ efetivamente codificado em UTF-8.
   "quantidade_informada": 40,
   "autorizou_contato_especialista": true,
   "resumo": "Tem interesse, pediu para o vendedor retomar na semana que vem.",
-  "transcricao": "Sara: Olá, falo com...",
+  "transcricao": "Rebeca: Olá, falo com...",
   "link_gravacao": "https://gravacoes.exemplo.com/conv_0002.mp3",
   "data_chamada": "2026-10-21T11:02:00-03:00"
 }
@@ -104,7 +104,7 @@ efetivamente codificado em UTF-8.
   "autorizou_contato_especialista": false,
   "motivo_desqualificacao": "Encerrou a atividade imobiliária e não tem mais estoque.",
   "resumo": "Não é mais corretor.",
-  "transcricao": "Sara: Olá, falo com...",
+  "transcricao": "Rebeca: Olá, falo com...",
   "link_gravacao": "https://gravacoes.exemplo.com/conv_0003.mp3",
   "data_chamada": "2026-10-21T11:40:00-03:00"
 }
@@ -119,7 +119,7 @@ efetivamente codificado em UTF-8.
   "autorizou_contato_especialista": false,
   "motivo_desqualificacao": "Atendeu uma pizzaria. O número não é da imobiliária há dois anos.",
   "resumo": "Número errado, não falei com a empresa.",
-  "transcricao": "Sara: Olá, falo com...",
+  "transcricao": "Rebeca: Olá, falo com...",
   "link_gravacao": "https://gravacoes.exemplo.com/conv_0004.mp3",
   "data_chamada": "2026-10-21T14:05:00-03:00"
 }
@@ -134,7 +134,7 @@ efetivamente codificado em UTF-8.
   "autorizou_contato_especialista": false,
   "motivo_desqualificacao": "É oficina mecânica, não vende veículos.",
   "resumo": "Falei com o dono. Não trabalha com venda.",
-  "transcricao": "Sara: Olá, falo com...",
+  "transcricao": "Rebeca: Olá, falo com...",
   "link_gravacao": "https://gravacoes.exemplo.com/conv_0005.mp3",
   "data_chamada": "2026-10-21T15:20:00-03:00"
 }
@@ -173,13 +173,6 @@ O `200` é o sinal de sucesso. Não confira a etapa do card para decidir se deu 
 {
   "success": false,
   "error": "Informe \"resumo\". Informe \"transcricao\"."
-}
-```
-
-```json [Destino obrigatório]
-{
-  "success": false,
-  "error": "Informe \"usuario_destino\" quando o resultado for lead_fechar_negocio: é para esse usuário que o lead passa."
 }
 ```
 

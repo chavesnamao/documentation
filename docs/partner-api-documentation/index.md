@@ -25,6 +25,7 @@ economizam retrabalho.
   - [O que parece defeito e não é](02-como-o-crm-funciona/o-que-parece-defeito.md)
 - [Leads](03-leads/index.md)
   - [Endpoint](03-leads/lead-endpoints.md)
+  - [Leads da campanha](03-leads/campaign-endpoint.md)
   - [Objeto do lead](03-leads/lead-object.md)
 - [Planos](04-planos/index.md)
   - [Endpoint](04-planos/plan-endpoints.md)
@@ -35,16 +36,21 @@ economizam retrabalho.
   - [Idempotência](05-resultado-da-ligacao/idempotency.md)
 - [Fluxo recomendado](06-fluxo-recomendado/index.md)
 
-## Os três endpoints
+## Os endpoints
 
-| Método | Endpoint                      | Ação                                                        | Escopo               |
-| ------ | ----------------------------- | ----------------------------------------------------------- | -------------------- |
-| GET    | `/partners/ping`              | Confere a chave, os escopos e a conectividade.                | nenhum               |
-| GET    | `/partners/leads`             | Lista os leads disponíveis para contato.                      | `leads:read`         |
-| GET    | `/partners/planos`            | Consulta a tabela de planos vigente, em faixas de quantidade. | `plans:read`         |
-| POST   | `/partners/resultados-chamada`| Grava no card do lead o que aconteceu na ligação.             | `call-results:write` |
+| Método | Endpoint                      | Ação                                                        | Escopo                |
+| ------ | ----------------------------- | ----------------------------------------------------------- | --------------------- |
+| GET    | `/partners/ping`              | Confere a chave, os escopos e a conectividade.                | nenhum                |
+| GET    | `/partners/leads`             | Lista os leads disponíveis para contato.                      | `leads:read`          |
+| GET    | `/partners/campanha/leads`    | Lista os leads do recorte que a nossa operação configurou.    | `campaign-leads:read` |
+| GET    | `/partners/planos`            | Consulta a tabela de planos vigente, em faixas de quantidade. | `plans:read`          |
+| POST   | `/partners/resultados-chamada`| Grava no card do lead o que aconteceu na ligação.             | `call-results:write`  |
 
-Só o último escreve no CRM. Os outros três apenas leem.
+Só o último escreve no CRM. Os outros apenas leem.
+
+**Os dois primeiros de lead não se usam juntos**: `/partners/leads` é a busca livre, em que você
+monta o recorte na chamada, e `/partners/campanha/leads` entrega o recorte que a nossa operação
+configurou. Qual deles vale é a permissão da sua chave.
 
 ## Primeira chamada
 

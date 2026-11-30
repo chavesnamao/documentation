@@ -15,6 +15,8 @@ pedido.
 | `fluxo`      | não         | `inbound`, `outbound`, `todos`                                   | `todos`|
 | `etapa`      | não         | `qualificacao`, `negociacao`, `todas`                            | `todas`|
 | `parado_ha`  | não         | `sem-interacao`, `7-29`, `30-59`, `60-89`, `90+`, `qualquer`     | `qualquer` |
+| `regiao_faixas` | não      | `foco`, `secundaria`, `sem-cliente-ativo`, separados por vírgula | sem recorte |
+| `regiao_cidades` | não     | ids de cidade separados por vírgula, até 500                     | sem recorte |
 | `pagina`     | não         | número a partir de 1                                             | `1`    |
 | `por_pagina` | não         | número até 100                                                   | `100`  |
 
@@ -37,11 +39,37 @@ contato** (anotação, tarefa concluída, etiqueta), não do tempo na etapa.
 | `90+`           | 90 dias ou mais      |
 | `qualquer`      | sem recorte de tempo |
 
+### Região
+
+Os dois parâmetros de região recortam por praça e **se somam**: pedir todas as cidades foco MAIS
+uma cidade específica é um recorte válido. Sem nenhum dos dois, não há recorte de região.
+
+`regiao_faixas` usa a classificação de praça do CRM, a mesma que as nossas telas internas usam:
+
+| Valor               | Significa                                              |
+| ------------------- | ------------------------------------------------------ |
+| `foco`              | Cidade foco do produto pedido.                          |
+| `secundaria`        | Cidade secundária do produto pedido.                    |
+| `sem-cliente-ativo` | Cidade sem nenhum cliente ativo nosso.                  |
+
+Ela é **dinâmica**: cidade promovida a foco amanhã entra no seu recorte sem você mudar a chamada.
+
+`regiao_cidades` escolhe cidades uma a uma, pelo id do nosso catálogo, no máximo 500 por chamada.
+
+::: warning Duas coisas que surpreendem
+A classificação é **por produto**: a mesma cidade pode ser foco em imóveis e não existir em
+veículos. E **faixa pedida sem nenhuma cidade dentro devolve lista vazia**, nunca a base inteira.
+:::
+
+A cidade considerada é a do endereço da **empresa** quando ele tem cidade e UF, senão a do
+**contato**. É a mesma que aparece em `cidade` e `uf` na resposta, então o que você pede e o que
+vem escrito no lead falam da mesma praça.
+
 ## Requisição
 
 ```bash
 curl --location --request GET \
-'https://crm.chavesnamao.com.br/api/v1/partners/leads?produto=imoveis&etapa=qualificacao&parado_ha=30-59&pagina=1&por_pagina=100' \
+'https://crm.chavesnamao.com.br/api/v1/partners/leads?produto=imoveis&etapa=qualificacao&parado_ha=30-59&regiao_faixas=foco&pagina=1&por_pagina=100' \
 --header 'x-api-key: sua-chave-aqui'
 ```
 
